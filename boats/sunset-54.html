@@ -1188,27 +1188,27 @@
           <h2 class="yp-card-name" id="request-name" style="--em: 4.92">Sunset 54</h2>
           <p class="yp-price">From 100,000 THB</p>
           <p class="yp-terms">Full day, 8 hours</p>
-          <form class="yp-form js-request" id="request-form" action="mailto:oceanicoddysseyyachtphuket@gmail.com" method="post" data-endpoint="" data-email="oceanicoddysseyyachtphuket@gmail.com" data-topic-label="Yacht" data-topic="Sunset 54" data-sending="Sending your request" data-sent="Thank you. Your request is sent, and we will reply by email." data-failed="Your request did not go through. Please email us at oceanicoddysseyyachtphuket@gmail.com, or message us on WhatsApp or Telegram below." data-mailed="Your email app has opened with your request written out. Press send, and we will reply by email. If it did not open, email us at oceanicoddysseyyachtphuket@gmail.com, or message us on WhatsApp or Telegram below.">
+          <form class="yp-form js-request" id="request-form" action="mailto:oceanicoddysseyyachtphuket@gmail.com" method="post" novalidate data-endpoint="" data-email="oceanicoddysseyyachtphuket@gmail.com" data-topic-label="Yacht" data-topic="Sunset 54" data-sending="Sending your request" data-sent="Thank you. Your request is sent, and we will reply by email." data-failed="Your request did not go through. Please email us at oceanicoddysseyyachtphuket@gmail.com, or message us on WhatsApp or Telegram below." data-mailed="Your email app has opened with your request written out. Press send, and we will reply by email. If it did not open, email us at oceanicoddysseyyachtphuket@gmail.com, or message us on WhatsApp or Telegram below." data-empty="Please add a few details so we can reply, or message us on WhatsApp or Telegram below.">
             <h3>Request by email</h3>
             <input type="hidden" name="subject" value="Charter request: Sunset 54">
             <input type="hidden" name="from_name" value="Oceanic Odyssey website">
             <input class="yp-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="yp-field">
               <label for="request-full-name">Full name</label>
-              <input id="request-full-name" name="name" type="text" autocomplete="name" required>
+              <input id="request-full-name" name="name" type="text" autocomplete="name">
             </div>
             <div class="yp-field">
               <label for="request-email">Email address</label>
-              <input id="request-email" name="email" type="email" autocomplete="email" required>
+              <input id="request-email" name="email" type="email" autocomplete="email">
             </div>
             <div class="yp-pair">
               <div class="yp-field">
                 <label for="request-date">Date</label>
-                <input id="request-date" name="date" type="date" required>
+                <input id="request-date" name="date" type="date">
               </div>
               <div class="yp-field">
                 <label for="request-guests">Guests</label>
-                <input id="request-guests" name="guests" type="number" min="1" inputmode="numeric" required>
+                <input id="request-guests" name="guests" type="number" min="1" inputmode="numeric">
               </div>
             </div>
             <div class="yp-field">
@@ -1405,14 +1405,21 @@
           event.preventDefault();
           const f = new FormData(form);
           if (f.get('botcheck')) return;
+          const clean = k => String(f.get(k) || '').trim();
+          const hidden = ['access_key', 'subject', 'from_name', 'botcheck'];
+          let filled = false;
+          for (const [k, v] of f.entries()) if (!hidden.includes(k) && String(v).trim()) filled = true;
+          if (!filled) { say(form.dataset.empty, 'is-failed'); return; }
           const service = { access_key: f.get('access_key'), subject: f.get('subject'), from_name: f.get('from_name') };
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean('email'));
           const data = {
             [form.dataset.topicLabel]: form.dataset.topic,
-            name: f.get('name'),
-            email: f.get('email'),
-            date: f.get('date'),
-            guests: f.get('guests'),
-            requests: f.get('requests') || '',
+            name: clean('name'),
+            email: emailOk ? clean('email') : '',
+            date: clean('date'),
+            guests: clean('guests'),
+            requests: clean('requests'),
+            contact: emailOk ? '' : clean('email'),
             page: location.href.split('#')[0],
             source: window.OO_SOURCE || ''
           };
@@ -1433,7 +1440,7 @@
             const res = await fetch(form.dataset.endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ ...service, ...data }),
+              body: JSON.stringify(Object.fromEntries(Object.entries({ ...service, ...data }).filter(([k, v]) => v !== '' && v != null))),
               signal: abort.signal
             });
             const out = await res.json();

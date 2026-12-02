@@ -1966,14 +1966,21 @@ svg { display: block; }
           event.preventDefault();
           const f = new FormData(form);
           if (f.get('botcheck')) return;
+          const clean = k => String(f.get(k) || '').trim();
+          const hidden = ['access_key', 'subject', 'from_name', 'botcheck'];
+          let filled = false;
+          for (const [k, v] of f.entries()) if (!hidden.includes(k) && String(v).trim()) filled = true;
+          if (!filled) { say(form.dataset.empty, 'is-failed'); return; }
           const service = { access_key: f.get('access_key'), subject: f.get('subject'), from_name: f.get('from_name') };
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean('email'));
           const data = {
             [form.dataset.topicLabel]: form.dataset.topic,
-            name: f.get('name'),
-            email: f.get('email'),
-            date: f.get('date'),
-            guests: f.get('guests'),
-            requests: f.get('requests') || '',
+            name: clean('name'),
+            email: emailOk ? clean('email') : '',
+            date: clean('date'),
+            guests: clean('guests'),
+            requests: clean('requests'),
+            contact: emailOk ? '' : clean('email'),
             page: location.href.split('#')[0],
             source: window.OO_SOURCE || ''
           };
@@ -1994,7 +2001,7 @@ svg { display: block; }
             const res = await fetch(form.dataset.endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ ...service, ...data }),
+              body: JSON.stringify(Object.fromEntries(Object.entries({ ...service, ...data }).filter(([k, v]) => v !== '' && v != null))),
               signal: abort.signal
             });
             const out = await res.json();
