@@ -1068,6 +1068,64 @@
       .yp-shot-pill { right: 14px; bottom: 14px; font-size: 13px; padding: 8px 14px 8px 12px; }
     }
 
+    
+    .yp-prices { min-width: 0; margin-top: 48px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .yp-prices-lead { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .yp-routes { margin-top: 18px; color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.55; }
+    .yp-seasons { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .yp-season { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 18px 15px; border-radius: 3px; background: #f2f6f7; }
+    .yp-season-name { color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .yp-season-price { color: var(--navy); font-size: 20px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .yp-season.is-peak .yp-season-name { color: var(--teal); }
+    .yp-rate-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; }
+    
+    .yp-rate-table th, .yp-rate-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+    .yp-rate-table th:first-child { padding-left: 0; text-align: left; }
+    .yp-rate-table thead th { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid var(--navy); }
+    .yp-rate-table tbody th, .yp-rate-table td { color: var(--navy); font-weight: 700; }
+    .yp-price-notes { display: grid; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .yp-inc { display: grid; gap: 14px; margin-top: 26px; }
+    .yp-inc-box { padding: 20px 20px 16px; border: 1px solid var(--line); border-radius: 3px; }
+    .yp-inc-box.is-in { border-color: #cfeae2; background: #eef8f5; }
+    .yp-inc-box h3 { color: var(--teal); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .yp-inc-box.is-out { background: #f5f7f8; }
+    .yp-inc-box.is-out h3 { color: var(--muted); }
+    .yp-inc-box ul { display: grid; gap: 9px; margin: 12px 0 0; padding: 0; list-style: none; align-content: start; }
+    .yp-inc-cols { display: grid; gap: 0; }
+    .yp-inc-box li { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); font-size: 15px; line-height: 1.45; }
+    .yp-mark { flex: none; margin-top: 2px; }
+    .is-in .yp-mark circle { fill: var(--teal); }
+    .is-in .yp-mark path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .is-out .yp-mark circle { fill: none; stroke: #9aa8ae; stroke-width: 1.3; }
+    .is-out .yp-mark path { stroke: #9aa8ae; stroke-width: 1.5; stroke-linecap: round; }
+    
+    @media (max-width: 599px) {
+      .yp-rate-table { table-layout: fixed; font-size: 14px; }
+      .yp-rate-table th, .yp-rate-table td { padding: 11px 1px; line-height: 1.35; vertical-align: middle; }
+      .yp-rate-table thead th { width: 24%; font-size: min(10.5px, 2.9vw); letter-spacing: .02em; vertical-align: bottom; text-wrap: balance; }
+      .yp-rate-table thead th:first-child { width: 28%; }
+      .yp-rate-table th:first-child { padding-right: 6px; overflow-wrap: break-word; }
+      .yp-rate-table tbody th { font-size: min(13.5px, 3.6vw); }
+      .yp-rate-table .yp-num { display: block; white-space: nowrap; font-size: min(14px, 3.6vw); }
+      .yp-rate-table .yp-cur { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+      .yp-rate-table.is-single thead th { width: 38%; }
+      .yp-rate-table.is-single thead th:first-child { width: 62%; }
+      .yp-rate-table.is-single .yp-num, .yp-rate-table.is-single .yp-cur { display: inline; color: inherit; font-size: inherit; letter-spacing: normal; }
+      .yp-rate-table.is-single td { white-space: nowrap; }
+    }
+    @media (min-width: 600px) {
+      .yp-rate-table td { white-space: nowrap; }
+      .yp-rate-table thead th { text-wrap: balance; }
+      .yp-seasons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .yp-season { gap: 6px; padding: 18px 20px; }
+      .yp-season-price { font-size: 22px; }
+      .yp-inc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+      .yp-inc-box.is-out ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+    }
+    @media (min-width: 900px) {
+      .yp-prices { margin-top: 54px; padding-top: 32px; }
+    }
+
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1144,7 +1202,7 @@
         <div class="yp-hero-copy">
           <p class="yp-kicker">Private yacht charter, Phuket</p>
           <h1 class="yp-name" id="yacht-name" style="--em: 4.05">Matia Sou</h1>
-          <ul class="yp-specs"><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-length"/></svg><span>102 ft</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-year"/></svg><span>2004, refit 2021</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-cabins"/></svg><span>4 cabins</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-guests"/></svg><span>30 max guests</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-overnight"/></svg><span>8 guests overnight</span></li></ul>
+          <ul class="yp-specs"><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-length"/></svg><span>102 ft</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-year"/></svg><span>2004, refit 2021</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-cabins"/></svg><span>4 cabins</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-guests"/></svg><span>25 max guests</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-overnight"/></svg><span>8 guests overnight</span></li></ul>
           <div class="yp-rate">
             <p class="yp-price">From 400,000 THB</p>
             <p class="yp-terms">Full day, 8 hours</p>
@@ -1165,7 +1223,7 @@
     </section>
 
     <div class="yp-layout yp-wrap">
-        <p class="yp-description">Matia Sou is an impressive 102 ft superyacht, built in 2004 and refitted in 2021, welcoming up to 30 guests for day charters. Offering a private butler, an in-yacht massage experience, a jacuzzi, and a jet ski, she delivers an elevated luxury experience. Four cabins accommodate up to 8 guests overnight.</p>
+        <p class="yp-description">Matia Sou is an impressive 102 ft superyacht, built in 2004 and refitted in 2021, welcoming up to 25 guests for day charters. Offering a private butler, an in-yacht massage experience, a jacuzzi, and a jet ski, she delivers an elevated luxury experience. Four cabins accommodate up to 8 guests overnight.</p>
 
         <div class="yp-gallery">
           <figure><a class="yp-shot" href="../assets/boats/matia-sou/a1-g-02-1600.webp"><img src="../assets/boats/matia-sou/a1-g-02.jpg" srcset="../assets/boats/matia-sou/a1-g-02-480.webp 480w, ../assets/boats/matia-sou/a1-g-02-800.webp 800w, ../assets/boats/matia-sou/a1-g-02-1200.webp 1200w" sizes="(min-width: 600px) 50vw, 86vw" alt="Matia Sou, photo 1" width="2160" height="1406" loading="lazy" decoding="async"></a></figure>
@@ -1179,6 +1237,47 @@
           <figure><a class="yp-shot" href="../assets/boats/matia-sou/g-06-1600.webp"><img src="../assets/boats/matia-sou/g-06.jpg" srcset="../assets/boats/matia-sou/g-06-480.webp 480w, ../assets/boats/matia-sou/g-06-800.webp 800w, ../assets/boats/matia-sou/g-06-1200.webp 1200w" sizes="(min-width: 600px) 50vw, 86vw" alt="Matia Sou, photo 9" width="2160" height="1406" loading="lazy" decoding="async"></a></figure>
           <figure><a class="yp-shot" href="../assets/boats/matia-sou/g-07-1600.webp"><img src="../assets/boats/matia-sou/g-07.jpg" srcset="../assets/boats/matia-sou/g-07-480.webp 480w, ../assets/boats/matia-sou/g-07-800.webp 800w, ../assets/boats/matia-sou/g-07-1200.webp 1200w" sizes="(min-width: 600px) 50vw, 86vw" alt="Matia Sou, photo 10" width="2160" height="1294" loading="lazy" decoding="async"></a></figure>
         </div>
+
+      <section class="yp-prices" id="prices" aria-labelledby="prices-heading">
+          <h2 class="yp-h2" id="prices-heading">Prices and what's included</h2>
+          <p class="yp-prices-lead">A full day of 8 hours, the whole yacht for your group.</p>
+          <table class="yp-rate-table">
+            <thead><tr><th scope="col">Route</th><th scope="col">May to Oct</th><th scope="col">Nov to Apr</th><th scope="col">Peak, 10 Dec to 10 Jan</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Phang Nga Bay</th><td data-label="May to Oct"><span class="yp-num">400,000</span> <span class="yp-cur">THB</span></td><td data-label="Nov to Apr"><span class="yp-num">450,000</span> <span class="yp-cur">THB</span></td><td data-label="Peak, 10 Dec to 10 Jan"><span class="yp-num">530,000</span> <span class="yp-cur">THB</span></td></tr>
+              <tr><th scope="row">Racha Yai Island</th><td data-label="May to Oct"><span class="yp-num">400,000</span> <span class="yp-cur">THB</span></td><td data-label="Nov to Apr"><span class="yp-num">450,000</span> <span class="yp-cur">THB</span></td><td data-label="Peak, 10 Dec to 10 Jan"><span class="yp-num">530,000</span> <span class="yp-cur">THB</span></td></tr>
+            </tbody>
+          </table>
+          <ul class="yp-price-notes">
+            <li>Prices cover 1 to 10 guests. Each extra guest: 8,500 THB, up to 25 guests.</li>
+            <li>Fuel surcharge of THB 30,000 for the following destinations: Hong Krabi, Pakbia Islands, or Racha Noi Island.</li>
+            <li>Prices are subject to change.</li>
+          </ul>
+          <div class="yp-inc">
+            <div class="yp-inc-box is-in">
+              <h3>Included</h3>
+              <div class="yp-inc-cols">
+              <ul>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Captain, butler and massage therapist</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Thai lunch</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Water, soft drinks, coffee and tea</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Fresh fruit and snacks</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Towels</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>WiFi</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Travel insurance</span></li>
+              </ul>
+              <ul>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Snorkel gear and a sea scooter</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Inflatable swimming pool, yacht slide and jacuzzi</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>2 paddle boards and a jet ski</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Life jackets</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>Transport for 10 guests</span></li>
+                <li><svg class="yp-mark" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.7"/></svg><span>VAT at 7%</span></li>
+              </ul>
+              </div>
+            </div>
+          </div>
+      </section>
 
       <aside class="yp-request" aria-labelledby="request-name">
         <div class="yp-card">
@@ -1252,7 +1351,7 @@
             <img class="boat-img" src="../assets/cards/pearl.jpg" srcset="../assets/cards/pearl-480.webp 480w, ../assets/cards/pearl-800.webp 800w, ../assets/cards/pearl-1000.webp 1000w" sizes="(min-width: 900px) 33vw, 100vw" width="1080" height="648" alt="Pearl on open water, guests on the flybridge and the aft deck." loading="lazy" decoding="async">
           </div>
           <h3 class="boat-name" id="other-pearl">Pearl 78</h3>
-          <ul class="boat-spec"><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-length"/></svg><span>78 ft</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-year"/></svg><span>2012, refit 2021</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-cabins"/></svg><span>4 cabins</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-guests"/></svg><span>20 max guests</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-overnight"/></svg><span>8 guests overnight</span></li></ul>
+          <ul class="boat-spec"><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-length"/></svg><span>78 ft</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-year"/></svg><span>2012, refit 2023</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-cabins"/></svg><span>4 cabins</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-guests"/></svg><span>20 max guests</span></li><li><svg class="spec-icon" aria-hidden="true"><use href="#spec-overnight"/></svg><span>8 guests overnight</span></li></ul>
           <div class="boat-foot">
             <p class="boat-price">From 300,000 THB</p>
             <a class="boat-enquire" href="https://wa.me/66644518232?text=Hi%2C%20I%27m%20interested%20in%20the%20Pearl.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" aria-label="Enquire about Pearl on WhatsApp">
